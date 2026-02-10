@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sanju ??</title>
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    background:black;
+    color:white;
+}
+
+#countdown{font-size:4rem;}
+
+.heart{
+    position:absolute;
+    bottom:-20px;
+    font-size:20px;
+    animation: float 6s linear infinite;
+}
+@keyframes float{
+    from{transform:translateY(0);opacity:1;}
+    to{transform:translateY(-110vh);opacity:0;}
+}
+
+button{
+    padding:12px 28px;
+    margin:10px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+#yes{background:white;color:#c9184a;}
+#no{background:black;color:white;position:absolute;}
+</style>
+</head>
+
+<body>
+
+<div id="countdown">3</div>
+
+<script>
+// ===== COUNTDOWN =====
+let count=3;
+const cd=document.getElementById("countdown");
+const timer=setInterval(()=>{
+    count--;
+    if(count===0){
+        clearInterval(timer);
+        startMain();
+    } else { cd.innerHTML=count; }
+},1000);
+
+// ===== MAIN PAGE =====
+function startMain(){
+    document.body.style.background="radial-gradient(circle at top,#ff4d6d,#c9184a)";
+    document.body.innerHTML=`
+    <audio autoplay loop>
+      <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <h1>Sanju, will you be my Valentine? ??</h1>
+    <div>
+        <button id="yes" onclick="sayYes()">Yes ??</button>
+        <button id="no" onmouseover="moveNo()">No ??</button>
+    </div>
+    <div id="message" style="margin-top:20px;font-size:20px;"></div>
+    `;
+}
+
+// ===== HEARTS =====
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="??";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*25)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},300);
+
+// ===== NO ESCAPE =====
+function moveNo(){
+    const btn=document.getElementById("no");
+    const x=Math.random()*(window.innerWidth-100);
+    const y=Math.random()*(window.innerHeight-50);
+    btn.style.left=x+"px";
+    btn.style.top=y+"px";
+
+    document.getElementById("message").innerHTML=
+    "Sanju ?? 'No' ??? ??? Ahh Bee ??????? ??? ???? ???? ???? ??";
+}
+
+// ===== TYPING =====
+function typeWriter(text,id,speed=40){
+    let i=0;
+    const el=document.getElementById(id);
+    const inter=setInterval(()=>{
+        if(i<text.length){
+            el.innerHTML+=text.charAt(i);
+            i++;
+        } else { clearInterval(inter); }
+    },speed);
+}
+
+// ===== YES =====
+function sayYes(){
+
+    // ===== SEND REAL EMAIL =====
+    fetch("https://formspree.io/f/YOUR_ENDPOINT",{
+        method:"POST",
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+            message:"Sanju accepted the Valentine proposal ??"
+        })
+    });
+
+    document.body.innerHTML=`
+    <audio autoplay loop>
+      <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <h1>She Said YES!!! ????</h1>
+    <p id="loveText" style="font-size:22px;margin-top:20px;max-width:80%;"></p>
+    <h2 style="margin-top:25px;">Forever Yours,<br>Ahh Bee ??</h2>
+    `;
+
+    const msg="Sanju, ???? ???? ?????? ???????? ?????? ??? ??? ?? Thank you for all the support and love. ?? ????? ??? ???? ??? ???, Ahh Bee ?? ????? ???? ???? ???????? ???? ?????? ???? ?? ???, ???? ?? ?????? ?????? ??";
+
+    typeWriter(msg,"loveText",40);
+}
+</script>
+
+</body>
+</html>
